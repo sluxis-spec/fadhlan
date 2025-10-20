@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Administrasi Sistem Jaringan</title>
+<style>
+  /* Reset dan dasar */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #5b6d5b, #a8c1a8);
+    color: #222;
+    scroll-behavior: smooth;
+  }
+
+  /* Header */
+  header {
+    background-color: #2f5d2f;
+    padding: 30px 15px;
+    text-align: center;
+    color: #d3f2d3;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  header h1 {
+    margin: 0;
+    font-weight: 800;
+    font-size: 2.6rem;
+    letter-spacing: 3px;
+    text-shadow: 1px 1px 4px #1b331b;
+  }
+
+  /* Navbar */
+  nav {
+    position: sticky;
+    top: 0;
+    background-color: #123366;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+    z-index: 100;
+  }
+  nav a {
+    color: #e3e8ff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+  }
+  nav a:hover,
+  nav a:focus {
+    background-color: #3c8dbc;
+    color: #fff;
+  }
+  nav a.active {
+    background-color: #8cb9ff;
+    color: #04204a;
+    box-shadow: 0 0 8px #9fc3ffaa;
+  }
+
+  /* Section card style */
+  section {
+    max-width: 900px;
+    margin: 50px auto;
+    background: #f0f9f0;
+    border-radius: 15px;
+    padding: 40px 45px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    text-align: left;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.7s ease;
+  }
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2f5d2f;
+    font-size: 2rem;
+    text-shadow: 0 1px 3px #a3d7a3;
+  }
+  section h3 {
+    color: #4d7c4d;
+    margin-top: 30px;
+  }
+  p, ul {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #3c3c3c;
+  }
+  ul {
+    padding-left: 45px;
+    margin-top: 10px;
+  }
+  ul li {
+    margin-bottom: 12px;
+  }
+
+  /* Profile container */
+  .profile-container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  .profile-container img {
+    border-radius: 18px;
+    width: 220px;
+    height: auto;
+    border: 5px solid #2f5d2f;
+    box-shadow: 0 0 20px #417d41cc;
+    transition: transform 0.3s ease;
+  }
+  .profile-container img:hover {
+    transform: scale(1.05);
+  }
+  .profile-container div {
+    max-width: 600px;
+    font-size: 1.15rem;
+    color: #2a2a2a;
+  }
+  .profile-container div p {
+    margin: 10px 0;
+  }
+
+  /* Images in sections */
+  section img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 25px auto 0 auto;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    transition: transform 0.35s ease;
+  }
+  section img:hover {
+    transform: scale(1.02);
+  }
+
+  /* Footer */
+  footer {
+    background-color: #1d3e1d;
+    color: #d1e7d1;
+    text-align: center;
+    padding: 18px 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    box-shadow: 0 -5px 12px rgba(0,0,0,0.3);
+    margin-top: 80px;
+  }
+
+  /* Responsif */
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+      gap: 15px;
+    }
+    section {
+      padding: 30px 20px;
+      margin: 30px 20px;
+    }
+    .profile-container {
+      flex-direction: column;
+      padding: 0 15px;
+    }
+  }
+
+  /* Scroll to top button */
+  #scrollTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 35px;
+    right: 35px;
+    z-index: 99;
+    font-size: 20px;
+    border: none;
+    outline: none;
+    background-color: #2f5d2f;
+    color: white;
+    cursor: pointer;
+    padding: 15px 18px;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    transition: background-color 0.3s ease;
+  }
+  #scrollTopBtn:hover {
+    background-color: #3c8dbc;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Administrasi Sistem Jaringan</h1>
+</header>
+
+<nav>
+  <a href="#identitas" class="active">Identitas Pribadi</a>
+  <a href="#controlpanel">Rangkuman Control Panel Hosting</a>
+  <a href="#pengantar">Pengantar Hosting</a>
+</nav>
+
+<!-- Identitas Pribadi -->
+<section id="identitas" class="visible">
+  <h2>Identitas Pribadi</h2>
+  <div class="profile-container">
+    <img src="gambar2.jpg" alt="Foto Profil Muhammad Fadhlan Husnan" />
+    <div>
+      <p><strong>Nama:</strong> Muhammad Fadhlan Husnan</p>
+      <p><strong>Alamat:</strong> Jl H. Wahid 2 Gudang Baru Jaksel</p>
+      <p><strong>Cita-cita:</strong> Pengusaha</p>
+      <p><strong>Hobi:</strong> Main game</p>
+      <p><strong>Kelas:</strong> XII TKJ B</p>
+    </div>
+  </div>
+</section>
+
+<!-- Rangkuman Control Panel -->
+<section id="controlpanel">
+  <h2>Rangkuman Control Panel Hosting</h2>
+  <p>Control panel hosting adalah antarmuka berbasis web yang memungkinkan Anda mengelola semua aspek layanan hosting di satu tempat. Alih-alih menggunakan baris perintah yang rumit, kontrol panel menyediakan tampilan grafis yang mudah digunakan, bahkan untuk pemula.</p>
+
+  <h3>Fitur Utama Control Panel:</h3>
+  <ul>
+    <li>File Manager (mengelola file website)</li>
+    <li>Database (mengelola database seperti MySQL)</li>
+    <li>Domain Management (menambah domain/subdomain)</li>
+    <li>Email Management (mengelola akun email)</li>
+    <li>FTP (mengupload file ke server hosting)</li>
+  </ul>
+
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4bEqsVxrq0IhS6bshacV0vB9V8BnBi0udTg&s" alt="Control Panel Hosting" />
+</section>
+
+<!-- Pengantar Hosting -->
+<section id="pengantar">
+  <h2>Pengantar Hosting</h2>
+  <p>Hosting adalah layanan penyimpanan data dan file website agar bisa diakses melalui internet. Tanpa hosting, website tidak bisa diakses oleh pengguna secara online.</p>
+
+  <h3>Jenis-jenis Hosting:</h3>
+  <ul>
+    <li><strong>Shared Hosting:</strong> Satu server digunakan oleh banyak pengguna. Murah tapi terbatas.</li>
+    <li><strong>VPS (Virtual Private Server):</strong> Satu server dibagi secara virtual, lebih fleksibel dari shared hosting.</li>
+    <li><strong>Dedicated Server:</strong> Satu server penuh digunakan oleh satu pengguna.</li>
+    <li><strong>Cloud Hosting:</strong> Hosting berbasis cloud dengan skalabilitas tinggi.</li>
+  </ul>
+
+  <img src="https://uploads-ssl.webflow.com/61af164800e38cf1b6c60b55/6385d0d45c9d8014bfc8f603_hosting%20jenis-jenis.webp" alt="Jenis Jenis Hosting" />
+</section>
+
+<footer>
+  <p>&copy; 2025 XII TKJ B | Administrasi Sistem Jaringan</p>
+</footer>
+
+<button id="scrollTopBtn" aria-label="Scroll ke atas" title="Scroll ke atas">⬆️</button>
+
+<script>
+  // Scroll to top button
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  window.onscroll = function() {
+    if (document.body.scrollTop > 250 || document.documentElement.scrollTop > 250) {
+      scrollBtn.style.display = "block";
+    } else {
+      scrollBtn.style.display = "none";
+    }
+    updateActiveNav();
+  };
+
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Fade-in animation on scroll for sections
+  const sections = document.querySelectorAll('section');
+  function checkSections() {
+    const triggerBottom = window.innerHeight * 0.85;
+    sections.forEach(section => {
+      const top = section.getBoundingClientRect().top;
+      if (top < triggerBottom) {
+        section.classList.add('visible');
+      }
+    });
+  }
+  window.addEventListener('scroll', checkSections);
+  window.addEventListener('load', checkSections);
+
+  // Highlight active nav link based on scroll position
+  const navLinks = document.querySelectorAll('nav a');
+  function updateActiveNav() {
+    let index = sections.length;
+    while(--index && window.scrollY + 100 < sections[index].offsetTop) {}
+    navLinks.forEach(link => link.classList.remove('active'));
+    navLinks[index].classList.add('active');
+  }
+  updateActiveNav();
+</script>
+
+</body>
+</html>
